@@ -699,26 +699,13 @@ def delete_order(order_id):
 # =====================================
 # RUN NEXORA
 # =====================================
+# Initialize database for both local and production server
+init_db()
 
+# Run local development server
 if __name__ == "__main__":
-
-    init_db()
-
     app.run(
         host="127.0.0.1",
         port=5000,
         debug=False
-    )
-if __name__ == "__main__":
-
-    init_db()
-
-    app.run(
-
-        host="127.0.0.1",
-
-        port=5000,
-
-        debug=False
-
     )
