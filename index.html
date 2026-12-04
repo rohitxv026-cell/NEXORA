@@ -1,0 +1,1813 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090910">
+<meta name="description" content="NEXORA creates premium websites, digital experiences and modern business solutions.">
+<title>NEXORA | Building Digital Excellence</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090910;
+    --surface: #11111d;
+    --surface2: #171727;
+    --primary: #a855f7;
+    --secondary: #7c3aed;
+    --text: #f5f3ff;
+    --muted: #a1a1b5;
+    --border: rgba(255,255,255,.09);
+    --gradient: linear-gradient(135deg,#a855f7,#6366f1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+.section {
+    padding: 105px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 55px;
+}
+
+.section-tag {
+    color: #c084fc;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px,5vw,48px);
+    line-height: 1.15;
+    margin-bottom: 16px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.gradient-text {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* NAVBAR */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(9,9,16,.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #c084fc;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: #c6c3d3;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #c084fc;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.currency-select {
+    background: #171727;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 10px;
+    border-radius: 9px;
+    outline: none;
+}
+
+.menu-btn {
+    display: none;
+    color: white;
+    background: transparent;
+    border: 0;
+    font-size: 27px;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 23px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--gradient);
+    color: white;
+    box-shadow: 0 8px 30px rgba(124,58,237,.23);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(124,58,237,.4);
+}
+
+.btn-outline {
+    border-color: rgba(192,132,252,.4);
+    color: white;
+    background: rgba(168,85,247,.06);
+}
+
+.btn-outline:hover {
+    background: rgba(168,85,247,.16);
+    transform: translateY(-3px);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 760px;
+    padding: 155px 0 100px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    background: rgba(124,58,237,.17);
+    filter: blur(130px);
+    border-radius: 50%;
+    top: 80px;
+    right: -100px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(99,102,241,.12);
+    filter: blur(110px);
+    bottom: 0;
+    left: -100px;
+}
+
+.hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border: 1px solid rgba(192,132,252,.25);
+    background: rgba(168,85,247,.08);
+    border-radius: 50px;
+    color: #d8b4fe;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero-tag i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #a855f7;
+    box-shadow: 0 0 12px #a855f7;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(43px,6vw,76px);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    max-width: 550px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 42px;
+    margin-top: 55px;
+    flex-wrap: wrap;
+}
+
+.stat h3 {
+    font-size: 26px;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.stat p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.hero-visual {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.visual-glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    background: rgba(168,85,247,.18);
+    filter: blur(80px);
+    border-radius: 50%;
+}
+
+.hero-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 390px;
+    background: linear-gradient(145deg,rgba(30,30,50,.95),rgba(15,15,28,.96));
+    border: 1px solid rgba(192,132,252,.25);
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 30px 100px rgba(0,0,0,.45);
+    transform: rotate(-3deg);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.card-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.card-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #a855f7;
+}
+
+.card-label {
+    color: #a1a1b5;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.preview-title {
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.preview-text {
+    color: #a1a1b5;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.preview-boxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.preview-box {
+    background: #202036;
+    padding: 18px;
+    border-radius: 13px;
+}
+
+.preview-box strong {
+    display: block;
+    font-size: 21px;
+    color: #c084fc;
+}
+
+.preview-box span {
+    font-size: 10px;
+    color: #aaa9bd;
+}
+
+.preview-bar {
+    margin-top: 22px;
+    height: 9px;
+    background: #292940;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.preview-bar span {
+    display: block;
+    width: 78%;
+    height: 100%;
+    background: var(--gradient);
+    border-radius: 20px;
+}
+
+.floating-chip {
+    position: absolute;
+    z-index: 3;
+    background: #1a1929;
+    border: 1px solid rgba(192,132,252,.3);
+    border-radius: 12px;
+    padding: 13px 17px;
+    font-size: 12px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+}
+
+.chip-one {
+    top: 55px;
+    right: -5px;
+}
+
+.chip-two {
+    bottom: 45px;
+    left: -10px;
+}
+
+/* SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+}
+
+.service-card {
+    padding: 27px 23px;
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg,#141421,#0f0f19);
+    border-radius: 17px;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(168,85,247,.5);
+    background: #171526;
+}
+
+.service-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    background: rgba(168,85,247,.13);
+    border: 1px solid rgba(168,85,247,.2);
+    color: #c084fc;
+    border-radius: 13px;
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+.service-card h3 {
+    font-size: 16px;
+    margin-bottom: 11px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* WHY US */
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.why-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.why-card h3 {
+    font-size: 16px;
+    margin: 14px 0 9px;
+}
+
+.why-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.why-number {
+    font-family: 'Space Grotesk',sans-serif;
+    color: #c084fc;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.project-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(168,85,247,.5);
+}
+
+.project-preview {
+    height: 215px;
+    padding: 20px;
+    background: linear-gradient(135deg,#27164a,#15152c 65%,#22204b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-window {
+    width: 90%;
+    height: 150px;
+    background: rgba(10,10,20,.85);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.project-window-top {
+    height: 7px;
+    width: 55px;
+    border-radius: 10px;
+    background: #a855f7;
+    margin-bottom: 17px;
+}
+
+.project-window-line {
+    height: 8px;
+    background: #36334e;
+    border-radius: 8px;
+    width: 80%;
+    margin-bottom: 9px;
+}
+
+.project-window-line.short {
+    width: 45%;
+}
+
+.project-window-blocks {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.project-window-blocks span {
+    height: 45px;
+    flex: 1;
+    background: linear-gradient(135deg,#6337a5,#29234c);
+    border-radius: 6px;
+}
+
+.project-info {
+    padding: 22px;
+}
+
+.project-category {
+    color: #c084fc;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.project-info h3 {
+    font-size: 18px;
+    margin: 9px 0;
+}
+
+.project-info p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* PRICING */
+
+.pricing-section {
+    background: linear-gradient(180deg,transparent,rgba(124,58,237,.045),transparent);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.price-card {
+    position: relative;
+    padding: 29px;
+    background: linear-gradient(145deg,#151522,#10101a);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.price-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(168,85,247,.45);
+}
+
+.price-card.featured {
+    border-color: #a855f7;
+    box-shadow: 0 0 35px rgba(168,85,247,.12);
+}
+
+.popular-tag {
+    position: absolute;
+    top: -12px;
+    right: 22px;
+    background: var(--gradient);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 7px 13px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+}
+
+.package-name {
+    color: #c084fc;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.price-card h3 {
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.package-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 42px;
+}
+
+.package-price {
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: 35px;
+    margin: 23px 0;
+}
+
+.package-price small {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'DM Sans',sans-serif;
+}
+
+.price-features {
+    list-style: none;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-bottom: 25px;
+}
+
+.price-features li {
+    color: #c7c4d5;
+    font-size: 12px;
+    margin: 13px 0;
+}
+
+.price-features li::before {
+    content: "✓";
+    color: #c084fc;
+    font-weight: 900;
+    margin-right: 10px;
+}
+
+.order-btn {
+    width: 100%;
+}
+
+/* CONTACT */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.contact-info h3 {
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: 30px;
+    margin-bottom: 17px;
+}
+
+.contact-info > p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.contact-item-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: rgba(168,85,247,.12);
+    color: #c084fc;
+    border-radius: 11px;
+}
+
+.contact-item small {
+    color: var(--muted);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.contact-item strong {
+    font-size: 13px;
+    word-break: break-word;
+}
+
+.contact-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 18px;
+}
+
+.contact-form h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.contact-form > p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 23px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 8px;
+    color: #d9d5e7;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 14px;
+    background: #0b0b14;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    color: white;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 0 3px rgba(168,85,247,.1);
+}
+
+.form-group select option {
+    background: #11111d;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-note {
+    font-size: 12px;
+    margin-top: 13px;
+    color: #c084fc;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 45px 0 25px;
+    text-align: center;
+    background: #08080e;
+}
+
+.footer .logo {
+    display: inline-block;
+    margin-bottom: 14px;
+}
+
+.footer-description {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 27px 0;
+}
+
+.footer-links a {
+    font-size: 12px;
+    color: #aaa8bb;
+}
+
+.footer-links a:hover {
+    color: #c084fc;
+}
+
+.copyright {
+    color: #77768b;
+    font-size: 11px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.creator {
+    color: #aaa8bb;
+    font-size: 12px;
+    margin-top: 13px;
+}
+
+.creator .heart {
+    color: #ff4d75;
+}
+
+.creator strong {
+    color: #c084fc;
+    letter-spacing: 1px;
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease,transform .7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .services-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .hero-grid {
+        gap: 30px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:760px) {
+    .nav-inner {
+        min-height: 70px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 20px 5%;
+        background: #10101b;
+        border-bottom: 1px solid var(--border);
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-actions .btn {
+        display: none;
+    }
+
+    .hero {
+        padding: 125px 0 75px;
+        min-height: auto;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-visual {
+        min-height: 350px;
+        margin-top: 15px;
+    }
+
+    .hero-stats {
+        gap: 25px;
+    }
+
+    .section {
+        padding: 75px 0;
+    }
+
+    .why-grid,
+    .projects-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
+        gap: 30px;
+    }
+
+    .chip-one {
+        right: 0;
+    }
+
+    .chip-two {
+        left: 0;
+    }
+}
+
+@media(max-width:480px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-stats {
+        justify-content: space-between;
+    }
+
+    .hero-card {
+        padding: 20px;
+    }
+
+    .preview-title {
+        font-size: 25px;
+    }
+
+    .contact-form {
+        padding: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="container nav-inner">
+        <a href="#home" class="logo">
+            NEXORA<span>.</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#projects">Our Work</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <select class="currency-select" id="currencySelect" aria-label="Currency">
+                <option value="BDT">৳ BDT</option>
+                <option value="USD">$ USD</option>
+                <option value="INR">₹ INR</option>
+            </select>
+
+            <a href="#contact" class="btn btn-primary">Let's Talk ↗</a>
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container hero-grid">
+
+        <div class="hero-content reveal">
+            <div class="hero-tag" id="heroTag">
+                <i></i>
+                BUILDING THE DIGITAL FUTURE
+            </div>
+
+            <h1 id="heroTitle">
+                We Build <span class="gradient-text">Digital</span>
+                Experiences That Matter.
+            </h1>
+
+            <p class="hero-description" id="heroDescription">
+                NEXORA transforms ideas into powerful digital experiences.
+                We create modern websites, beautiful designs and smart
+                digital solutions that help businesses grow.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">Explore Our Work ↗</a>
+                <a href="#contact" class="btn btn-outline">Start a Project</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <h3>100%</h3>
+                    <p>Client Focused</p>
+                </div>
+                <div class="stat">
+                    <h3>24/7</h3>
+                    <p>Online Support</p>
+                </div>
+                <div class="stat">
+                    <h3>100%</h3>
+                    <p>Responsive Design</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual reveal">
+            <div class="visual-glow"></div>
+
+            <div class="hero-card">
+                <div class="card-top">
+                    <div class="card-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="card-label">NEXORA / DIGITAL STUDIO</div>
+                </div>
+
+                <h2 class="preview-title">
+                    Design. Develop.<br>
+                    <span class="gradient-text">Dominate.</span>
+                </h2>
+
+                <p class="preview-text">
+                    Creating digital experiences that turn your
+                    vision into reality.
+                </p>
+
+                <div class="preview-boxes">
+                    <div class="preview-box">
+                        <strong>01</strong>
+                        <span>Creative Design</span>
+                    </div>
+                    <div class="preview-box">
+                        <strong>02</strong>
+                        <span>Modern Technology</span>
+                    </div>
+                </div>
+
+                <div class="preview-bar"><span></span></div>
+            </div>
+
+            <div class="floating-chip chip-one">✦ Premium Design</div>
+            <div class="floating-chip chip-two">⚡ Modern Development</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="section-tag">WHAT WE DO</div>
+            <h2>Our <span class="gradient-text">Services</span></h2>
+            <p>
+                Everything you need to build, launch and grow your
+                digital presence.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card reveal">
+                <div class="service-icon">⌘</div>
+                <h3>Website Development</h3>
+                <p>Modern, professional and powerful websites built for your business.</p>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">✧</div>
+                <h3>UI/UX Design</h3>
+                <p>Beautiful interfaces and user experiences designed to impress.</p>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">▣</div>
+                <h3>E-Commerce Development</h3>
+                <p>Online stores that make shopping simple and convenient.</p>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">▤</div>
+                <h3>Responsive Web Design</h3>
+                <p>Websites that look excellent on mobile, tablet and desktop.</p>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">⚡</div>
+                <h3>Website Optimization</h3>
+                <p>Improve website performance, speed and user experience.</p>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">◎</div>
+                <h3>SEO & Digital Growth</h3>
+                <p>Build a stronger online presence with search-friendly websites.</p>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">⚙</div>
+                <h3>Website Maintenance</h3>
+                <p>Keep your website updated, maintained and running smoothly.</p>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">⌘</div>
+                <h3>Custom Web Applications</h3>
+                <p>Smart web applications tailored to your unique requirements.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT / WHY US -->
+<section class="section" id="about">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="section-tag">WHY NEXORA</div>
+            <h2>Building Beyond <span class="gradient-text">Expectations</span></h2>
+            <p>
+                We believe great digital experiences combine creativity,
+                technology and attention to detail.
+            </p>
+        </div>
+
+        <div class="why-grid">
+
+            <div class="why-card reveal">
+                <div class="why-number">01</div>
+                <h3>Modern Design</h3>
+                <p>Clean layouts, beautiful visuals and premium design details.</p>
+            </div>
+
+            <div class="why-card reveal">
+                <div class="why-number">02</div>
+                <h3>Responsive Experience</h3>
+                <p>Every website is designed to work across different screen sizes.</p>
+            </div>
+
+            <div class="why-card reveal">
+                <div class="why-number">03</div>
+                <h3>Performance Focused</h3>
+                <p>We care about speed, usability and smooth website experiences.</p>
+            </div>
+
+            <div class="why-card reveal">
+                <div class="why-number">04</div>
+                <h3>Custom Solutions</h3>
+                <p>Solutions shaped around your goals and business requirements.</p>
+            </div>
+
+            <div class="why-card reveal">
+                <div class="why-number">05</div>
+                <h3>Clear Communication</h3>
+                <p>Simple communication and a straightforward project process.</p>
+            </div>
+
+            <div class="why-card reveal">
+                <div class="why-number">06</div>
+                <h3>Dedicated Support</h3>
+                <p>We aim to help you even after your website goes live.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="section-tag">OUR WORK</div>
+            <h2>Featured <span class="gradient-text">Projects</span></h2>
+            <p>
+                Creative digital experiences built with passion,
+                precision and purpose.
+            </p>
+        </div>
+
+        <div class="projects-grid">
+
+            <article class="project-card reveal">
+                <div class="project-preview">
+                    <div class="project-window">
+                        <div class="project-window-top"></div>
+                        <div class="project-window-line"></div>
+                        <div class="project-window-line short"></div>
+                        <div class="project-window-blocks">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-category">BUSINESS WEBSITE</div>
+                    <h3>Business Website</h3>
+                    <p>A modern website concept for businesses and professional brands.</p>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-preview">
+                    <div class="project-window">
+                        <div class="project-window-top"></div>
+                        <div class="project-window-line"></div>
+                        <div class="project-window-line short"></div>
+                        <div class="project-window-blocks">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-category">ONLINE STORE</div>
+                    <h3>E-Commerce Store</h3>
+                    <p>A shopping website concept with a clean and simple experience.</p>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-preview">
+                    <div class="project-window">
+                        <div class="project-window-top"></div>
+                        <div class="project-window-line"></div>
+                        <div class="project-window-line short"></div>
+                        <div class="project-window-blocks">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-category">PERSONAL PORTFOLIO</div>
+                    <h3>Personal Portfolio</h3>
+                    <p>A creative portfolio concept for professionals and creators.</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing-section" id="pricing">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="section-tag">SIMPLE PRICING</div>
+            <h2>Choose Your <span class="gradient-text">Package</span></h2>
+            <p>
+                Find the right solution for your next digital project.
+                Contact us for a custom quote.
+            </p>
+        </div>
+
+        <div class="pricing-grid">
+
+            <article class="price-card reveal">
+                <div class="package-name">STARTER</div>
+                <h3>Starter Website</h3>
+                <p class="package-description">A simple online presence for individuals and small projects.</p>
+                <div class="package-price" data-price-bdt="1000">৳1,000 <small>/ project</small></div>
+                <ul class="price-features">
+                    <li>Single Page Website</li>
+                    <li>Responsive Design</li>
+                    <li>Modern Layout</li>
+                    <li>Basic Contact Section</li>
+                    <li>Basic Support</li>
+                </ul>
+                <button class="btn btn-outline order-btn" data-package="Starter - ৳1,000">Choose Plan ↗</button>
+            </article>
+
+            <article class="price-card reveal">
+                <div class="package-name">BASIC</div>
+                <h3>Basic Website</h3>
+                <p class="package-description">A professional website for a growing business.</p>
+                <div class="package-price" data-price-bdt="2500">৳2,500 <small>/ project</small></div>
+                <ul class="price-features">
+                    <li>Up to 3 Pages</li>
+                    <li>Responsive Design</li>
+                    <li>Contact Form</li>
+                    <li>Modern UI</li>
+                    <li>Basic Support</li>
+                </ul>
+                <button class="btn btn-outline order-btn" data-package="Basic - ৳2,500">Choose Plan ↗</button>
+            </article>
+
+            <article class="price-card reveal">
+                <div class="package-name">STANDARD</div>
+                <h3>Standard Website</h3>
+                <p class="package-description">More pages and features for your growing brand.</p>
+                <div class="package-price" data-price-bdt="4000">৳4,000 <small>/ project</small></div>
+                <ul class="price-features">
+                    <li>Up to 5 Pages</li>
+                    <li>Responsive Design</li>
+                    <li>Contact Form</li>
+                    <li>Modern Animations</li>
+                    <li>SEO Friendly Structure</li>
+                </ul>
+                <button class="btn btn-outline order-btn" data-package="Standard - ৳4,000">Choose Plan ↗</button>
+            </article>
+
+            <article class="price-card featured reveal">
+                <div class="popular-tag">POPULAR</div>
+                <div class="package-name">PROFESSIONAL</div>
+                <h3>Professional Website</h3>
+                <p class="package-description">A complete professional website for your business.</p>
+                <div class="package-price" data-price-bdt="6000">৳6,000 <small>/ project</small></div>
+                <ul class="price-features">
+                    <li>Up to 8 Pages</li>
+                    <li>Premium UI Design</li>
+                    <li>Responsive Layout</li>
+                    <li>Contact Form</li>
+                    <li>Advanced Sections</li>
+                </ul>
+                <button class="btn btn-primary order-btn" data-package="Professional - ৳6,000">Choose Plan ↗</button>
+            </article>
+
+            <article class="price-card reveal">
+                <div class="package-name">PREMIUM</div>
+                <h3>Premium Website</h3>
+                <p class="package-description">Advanced features and a more customized experience.</p>
+                <div class="package-price" data-price-bdt="10000">৳10,000 <small>/ project</small></div>
+                <ul class="price-features">
+                    <li>Custom Website Design</li>
+                    <li>Advanced Animations</li>
+                    <li>Multiple Pages</li>
+                    <li>Premium UI/UX</li>
+                    <li>Priority Support</li>
+                </ul>
+                <button class="btn btn-outline order-btn" data-package="Premium - ৳10,000">Choose Plan ↗</button>
+            </article>
+
+            <article class="price-card reveal">
+                <div class="package-name">ENTERPRISE</div>
+                <h3>Enterprise Solution</h3>
+                <p class="package-description">Custom digital solutions for larger and complex projects.</p>
+                <div class="package-price" data-price-bdt="15000">৳15,000 <small>/ project</small></div>
+                <ul class="price-features">
+                    <li>Custom Development</li>
+                    <li>Advanced Features</li>
+                    <li>Custom UI/UX</li>
+                    <li>Business Solutions</li>
+                    <li>Dedicated Support</li>
+                </ul>
+                <button class="btn btn-outline order-btn" data-package="Enterprise - ৳15,000">Choose Plan ↗</button>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="section-tag">LET'S WORK TOGETHER</div>
+            <h2>Start Your <span class="gradient-text">Project</span></h2>
+            <p>
+                Have an idea? Tell us about it. Let's create something
+                exceptional together.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-info reveal">
+                <h3>Let's create something amazing.</h3>
+                <p>
+                    Share your project details and we'll get back to you.
+                    You can also contact us directly.
+                </p>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">✉</div>
+                    <div>
+                        <small>Email Address</small>
+                        <strong id="contactEmail">rohitxvm@gmail.com</strong>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">☏</div>
+                    <div>
+                        <small>WhatsApp</small>
+                        <strong id="contactWhatsapp">+8801329048181</strong>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">✦</div>
+                    <div>
+                        <small>Our Promise</small>
+                        <strong>Creative Digital Solutions</strong>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/8801329048181" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:25px">
+                    Chat on WhatsApp ↗
+                </a>
+            </div>
+
+            <form class="contact-form reveal" id="contactForm">
+                <h3>Tell Us About Your Project</h3>
+                <p>Fill in the details below to get started.</p>
+
+                <div class="form-group">
+                    <label for="customerName">Your Name *</label>
+                    <input type="text" id="customerName" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerEmail">Email Address *</label>
+                    <input type="email" id="customerEmail" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPackage">Select Package *</label>
+                    <select id="customerPackage" name="package" required>
+                        <option value="">Choose a package</option>
+                        <option value="Starter - ৳1,000">Starter - ৳1,000</option>
+                        <option value="Basic - ৳2,500">Basic - ৳2,500</option>
+                        <option value="Standard - ৳4,000">Standard - ৳4,000</option>
+                        <option value="Professional - ৳6,000">Professional - ৳6,000</option>
+                        <option value="Premium - ৳10,000">Premium - ৳10,000</option>
+                        <option value="Enterprise - ৳15,000">Enterprise - ৳15,000</option>
+                        <option value="Custom Project">Custom Project</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerMessage">Project Details *</label>
+                    <textarea id="customerMessage" name="message" placeholder="Tell us about your project..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submitOrder" style="width:100%">
+                    Submit Project Request ↗
+                </button>
+
+                <div class="form-note" id="formNote" role="status"></div>
+            </form>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+
+        <a href="#home" class="logo">
+            NEXORA<span>.</span>
+        </a>
+
+        <p class="footer-description">Building Digital Excellence.</p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <p class="copyright">
+            © <span id="currentYear"></span> NEXORA. All Rights Reserved.
+        </p>
+
+        <p class="creator">
+            Designed with <span class="heart">♥</span> by
+            <strong>ROHIT</strong>
+        </p>
+
+    </div>
+</footer>
+
+<script>
+/* MOBILE MENU */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function () {
+    navLinks.classList.toggle("show");
+    menuBtn.textContent = navLinks.classList.contains("show") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("show");
+        menuBtn.textContent = "☰";
+    });
+});
+
+/* CURRENT YEAR */
+document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+/* REVEAL ANIMATION */
+const revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(function(element) {
+    revealObserver.observe(element);
+});
+
+/* CHOOSE PLAN -> ORDER FORM */
+document.querySelectorAll(".order-btn").forEach(function(button) {
+    button.addEventListener("click", function() {
+        const selectedPackage = button.getAttribute("data-package");
+        const packageSelect = document.getElementById("customerPackage");
+
+        if (packageSelect) {
+            const matchingOption = Array.from(packageSelect.options).find(function(option) {
+                return option.value === selectedPackage;
+            });
+
+            if (matchingOption) {
+                packageSelect.value = selectedPackage;
+            }
+        }
+
+        document.getElementById("contact").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        setTimeout(function() {
+            document.getElementById("customerName").focus({preventScroll:true});
+        }, 700);
+    });
+});
+
+/* CURRENCY CONVERTER */
+const currencySelect = document.getElementById("currencySelect");
+
+const currencyRates = {
+    BDT: { rate: 1, symbol: "৳" },
+    USD: { rate: 0.0082, symbol: "$" },
+    INR: { rate: 0.74, symbol: "₹" }
+};
+
+function updateCurrency() {
+    const currency = currencySelect.value;
+    const config = currencyRates[currency];
+
+    document.querySelectorAll(".package-price").forEach(function(priceElement) {
+        const bdtPrice = Number(priceElement.dataset.priceBdt);
+        const converted = Math.round(bdtPrice * config.rate * 100) / 100;
+
+        const formatted = currency === "BDT"
+            ? converted.toLocaleString("en-IN", {maximumFractionDigits:0})
+            : converted.toLocaleString("en-US", {maximumFractionDigits:2});
+
+        priceElement.innerHTML = config.symbol + formatted + ' <small>/ project</small>';
+    });
+}
+
+currencySelect.addEventListener("change", updateCurrency);
+
+/* LOAD ADMIN WEBSITE SETTINGS */
+async function loadWebsiteSettings() {
+    try {
+        const response = await fetch("/api/site-settings");
+        if (!response.ok) return;
+
+        const result = await response.json();
+        const settings = result.settings || result;
+
+        if (settings.site_name) {
+            document.querySelectorAll(".logo").forEach(function(logo) {
+                logo.innerHTML = "";
+                logo.append(document.createTextNode(settings.site_name));
+                const dot = document.createElement("span");
+                dot.textContent = ".";
+                logo.appendChild(dot);
+            });
+        }
+
+        if (settings.hero_tag) {
+            document.getElementById("heroTag").innerHTML =
+                '<i></i>' + settings.hero_tag;
+        }
+
+        if (settings.hero_title) {
+            document.getElementById("heroTitle").textContent = settings.hero_title;
+        }
+
+        if (settings.hero_description) {
+            document.getElementById("heroDescription").textContent = settings.hero_description;
+        }
+
+        if (settings.primary_color && /^#[0-9a-fA-F]{6}$/.test(settings.primary_color)) {
+            document.documentElement.style.setProperty("--primary", settings.primary_color);
+            document.documentElement.style.setProperty(
+                "--gradient",
+                "linear-gradient(135deg," + settings.primary_color + ",#6366f1)"
+            );
+        }
+
+        if (settings.background_color && /^#[0-9a-fA-F]{6}$/.test(settings.background_color)) {
+            document.documentElement.style.setProperty("--bg", settings.background_color);
+            document.body.style.backgroundColor = settings.background_color;
+        }
+
+        if (settings.email) {
+            document.getElementById("contactEmail").textContent = settings.email;
+        }
+
+        if (settings.whatsapp) {
+            document.getElementById("contactWhatsapp").textContent = settings.whatsapp;
+            const number = settings.whatsapp.replace(/\D/g, "");
+            document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(link) {
+                link.href = "https://wa.me/" + number;
+            });
+        }
+
+    } catch (error) {
+        console.log("Website settings could not be loaded:", error);
+    }
+}
+
+loadWebsiteSettings();
+
+/* ORDER FORM */
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const submitButton = document.getElementById("submitOrder");
+    const formNote = document.getElementById("formNote");
+
+    const orderData = {
+        name: document.getElementById("customerName").value.trim(),
+        email: document.getElementById("customerEmail").value.trim(),
+        package: document.getElementById("customerPackage").value,
+        message: document.getElementById("customerMessage").value.trim()
+    };
+
+    if (!orderData.name || !orderData.email || !orderData.package || !orderData.message) {
+        formNote.textContent = "Please complete all required fields.";
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+    formNote.textContent = "";
+
+    try {
+        const response = await fetch("/api/orders", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(orderData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || result.message || "Could not submit your request.");
+        }
+
+        formNote.textContent = "Your request has been submitted successfully! Opening WhatsApp...";
+
+        const whatsappNumber = document.getElementById("contactWhatsapp")
+            .textContent.replace(/\D/g, "");
+
+        const whatsappMessage =
+            "Hello NEXORA! I want to discuss a project.\n\n" +
+            "Name: " + orderData.name + "\n" +
+            "Email: " + orderData.email + "\n" +
+            "Package: " + orderData.package + "\n" +
+            "Details: " + orderData.message;
+
+        const whatsappURL =
+            "https://wa.me/" + whatsappNumber +
+            "?text=" + encodeURIComponent(whatsappMessage);
+
+        window.open(whatsappURL, "_blank", "noopener");
+
+        contactForm.reset();
+
+    } catch (error) {
+        formNote.textContent = error.message +
+            " You can also contact us directly on WhatsApp.";
+
+        console.error("Order submission error:", error);
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Project Request ↗";
+    }
+});
+</script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

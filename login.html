@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA | Admin Login</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #09090f;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .login-box {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 30px;
+            background: #151521;
+            border: 1px solid #302448;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px #0008;
+        }
+        h1 { text-align: center; color: #a879ff; margin-bottom: 10px; }
+        p { text-align: center; color: #aaa; margin-bottom: 30px; }
+        label { display: block; margin: 16px 0 8px; }
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 9px;
+            border: 1px solid #39334b;
+            background: #0d0d16;
+            color: white;
+            outline: none;
+        }
+        input:focus { border-color: #a879ff; }
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 24px;
+            border: 0;
+            border-radius: 9px;
+            background: #9255ed;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover { background: #a879ff; }
+        #message { margin-top: 16px; color: #ff7777; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h1>NEXORA</h1>
+        <p>Private Admin Dashboard</p>
+
+        <form id="loginForm">
+            <label for="username">Username</label>
+            <input id="username" name="username" required autocomplete="username">
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required autocomplete="current-password">
+
+            <button type="submit" id="loginButton">Login to Dashboard</button>
+        </form>
+
+        <div id="message"></div>
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const button = document.getElementById("loginButton");
+            const message = document.getElementById("message");
+
+            button.disabled = true;
+            button.textContent = "Logging in...";
+            message.textContent = "";
+
+            try {
+                const response = await fetch("/api/admin/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        username: document.getElementById("username").value,
+                        password: document.getElementById("password").value
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    window.location.href = "/admin";
+                } else {
+                    message.textContent = result.message || "Login failed";
+                }
+            } catch (error) {
+                message.textContent = "Server connection failed";
+            }
+
+            button.disabled = false;
+            button.textContent = "Login to Dashboard";
+        });
+    </script>
+</body>
+</html>

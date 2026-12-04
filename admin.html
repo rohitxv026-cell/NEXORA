@@ -1,0 +1,848 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090910">
+    <title>NEXORA | Admin Dashboard</title>
+
+    <style>
+        :root {
+            --bg: #090910;
+            --panel: #11111d;
+            --panel2: #171727;
+            --primary: #a855f7;
+            --text: #ffffff;
+            --muted: #9999ad;
+            --border: rgba(255,255,255,.09);
+            --danger: #ff5252;
+            --success: #35d49a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        button, input, textarea, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .topbar {
+            min-height: 75px;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            border-bottom: 1px solid var(--border);
+            background: #0d0d17;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: var(--muted);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 30px;
+        }
+
+        .stat {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 23px;
+            border-radius: 15px;
+        }
+
+        .stat p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat h2 {
+            font-size: 30px;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 17px;
+            margin-bottom: 25px;
+        }
+
+        .panel h2 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .panel-description {
+            color: var(--muted);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            color: #dddded;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            background: #090910;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 13px;
+            color: white;
+            outline: none;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        input[type="color"] {
+            height: 48px;
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 19px;
+            border-radius: 9px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            opacity: .85;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #252538;
+            color: white;
+            border: 1px solid var(--border);
+        }
+
+        .btn-danger {
+            background: #5b2028;
+            color: #ffb4b4;
+        }
+
+        .btn-success {
+            background: #174b3a;
+            color: #8fffd1;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 23px;
+            flex-wrap: wrap;
+        }
+
+        .notice {
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--success);
+            min-height: 18px;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        th {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        td {
+            color: #e7e7f0;
+        }
+
+        td select {
+            min-width: 120px;
+            padding: 8px;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .order-actions button {
+            padding: 8px 10px;
+            font-size: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 25px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            margin: 0;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 800px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .container {
+                width: 94%;
+                margin-top: 22px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat {
+                padding: 16px;
+            }
+
+            .stat h2 {
+                font-size: 24px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="logo">NEX<span>ORA</span></div>
+
+    <div class="top-actions">
+        <a href="/" style="text-decoration:none">
+            <button class="btn btn-secondary">View Website</button>
+        </a>
+        <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <h1>Admin Dashboard</h1>
+        <p>Manage your NEXORA website from one place.</p>
+    </div>
+
+    <!-- DASHBOARD STATS -->
+    <section class="stats">
+
+        <div class="stat">
+            <p>Total Orders</p>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Pending Orders</p>
+            <h2 id="pending">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>In Progress</p>
+            <h2 id="progress">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Completed</p>
+            <h2 id="completed">0</h2>
+        </div>
+
+    </section>
+
+    <!-- WEBSITE EDITOR -->
+    <section class="panel" id="websiteEditor">
+
+        <h2>✏️ Website Editor</h2>
+
+        <p class="panel-description">
+            Edit your NEXORA homepage settings from this dashboard.
+        </p>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="site_name">Website Name</label>
+                <input id="site_name" type="text" placeholder="NEXORA">
+            </div>
+
+            <div class="field">
+                <label for="hero_tag">Hero Tag</label>
+                <input id="hero_tag" type="text" placeholder="WELCOME TO NEXORA">
+            </div>
+
+            <div class="field full">
+                <label for="hero_title">Hero Title</label>
+                <input id="hero_title" type="text" placeholder="Build Your Digital Future">
+            </div>
+
+            <div class="field full">
+                <label for="hero_description">Hero Description</label>
+                <textarea id="hero_description" placeholder="Write your homepage description..."></textarea>
+            </div>
+
+            <div class="field">
+                <label for="primary_color">Primary Color</label>
+                <input id="primary_color" type="color" value="#a855f7">
+            </div>
+
+            <div class="field">
+                <label for="background_color">Background Color</label>
+                <input id="background_color" type="color" value="#090910">
+            </div>
+
+            <div class="field">
+                <label for="email">Contact Email</label>
+                <input id="email" type="email" placeholder="your@email.com">
+            </div>
+
+            <div class="field">
+                <label for="whatsapp">WhatsApp Number</label>
+                <input id="whatsapp" type="text" placeholder="+8801XXXXXXXXX">
+            </div>
+
+        </div>
+
+        <div class="editor-actions">
+            <button class="btn btn-primary" onclick="saveSettings()">
+                Save Website Changes
+            </button>
+
+            <button class="btn btn-secondary" onclick="loadSettings()">
+                Reload Settings
+            </button>
+        </div>
+
+        <div class="notice" id="editorNotice"></div>
+
+    </section>
+
+    <!-- ORDER MANAGEMENT -->
+    <section class="panel">
+
+        <div class="section-title">
+            <h2>📦 Order Management</h2>
+            <button class="btn btn-secondary" onclick="loadOrders()">Refresh Orders</button>
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Package</th>
+                        <th>Message</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="ordersBody">
+                    <tr>
+                        <td colspan="7" class="empty">Loading orders...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="notice" id="orderNotice"></div>
+
+    </section>
+
+    <!-- PASSWORD MANAGEMENT -->
+    <section class="panel">
+
+        <h2>🔐 Change Admin Password</h2>
+
+        <p class="panel-description">
+            Change your administrator password. Use a strong password that you do not share.
+        </p>
+
+        <form id="passwordForm">
+
+            <div class="form-grid">
+
+                <div class="field full">
+                    <label for="currentPassword">Current Password</label>
+                    <input id="currentPassword" type="password" required autocomplete="current-password">
+                </div>
+
+                <div class="field">
+                    <label for="newPassword">New Password</label>
+                    <input id="newPassword" type="password" minlength="12" required autocomplete="new-password">
+                </div>
+
+                <div class="field">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input id="confirmPassword" type="password" minlength="12" required autocomplete="new-password">
+                </div>
+
+            </div>
+
+            <div class="editor-actions">
+                <button type="submit" class="btn btn-primary" id="passwordButton">
+                    Update Password
+                </button>
+            </div>
+
+            <div class="notice" id="passwordNotice"></div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    NEXORA Admin Dashboard · ROHIT
+</footer>
+
+<script>
+    const $ = (id) => document.getElementById(id);
+
+    async function api(url, options = {}) {
+        const response = await fetch(url, {
+            credentials: "same-origin",
+            ...options,
+            headers: {
+                "Content-Type": "application/json",
+                ...(options.headers || {})
+            }
+        });
+
+        if (response.status === 401) {
+            window.location.href = "/admin/login";
+            throw new Error("Admin login required.");
+        }
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(data.error || data.message || "Request failed.");
+        }
+
+        return data;
+    }
+
+    function showNotice(id, message, isError = false) {
+        const element = $(id);
+        element.textContent = message;
+        element.style.color = isError ? "#ff7777" : "#35d49a";
+    }
+
+    // LOAD WEBSITE SETTINGS
+    async function loadSettings() {
+        showNotice("editorNotice", "Loading settings...");
+
+        try {
+            const data = await api("/api/admin/site-settings");
+
+            const settings = data.settings || data;
+
+            const fields = [
+                "site_name",
+                "hero_tag",
+                "hero_title",
+                "hero_description",
+                "primary_color",
+                "background_color",
+                "email",
+                "whatsapp"
+            ];
+
+            fields.forEach((field) => {
+                if ($(field) && settings[field] !== undefined && settings[field] !== null) {
+                    $(field).value = settings[field];
+                }
+            });
+
+            showNotice("editorNotice", "Website settings loaded successfully.");
+
+        } catch (error) {
+            showNotice("editorNotice", error.message, true);
+        }
+    }
+
+    // SAVE WEBSITE SETTINGS
+    async function saveSettings() {
+        const settings = {
+            site_name: $("site_name").value.trim(),
+            hero_tag: $("hero_tag").value.trim(),
+            hero_title: $("hero_title").value.trim(),
+            hero_description: $("hero_description").value.trim(),
+            primary_color: $("primary_color").value,
+            background_color: $("background_color").value,
+            email: $("email").value.trim(),
+            whatsapp: $("whatsapp").value.trim()
+        };
+
+        showNotice("editorNotice", "Saving changes...");
+
+        try {
+            await api("/api/admin/site-settings", {
+                method: "POST",
+                body: JSON.stringify(settings)
+            });
+
+            showNotice("editorNotice", "Changes saved successfully! Open your website to check.");
+
+        } catch (error) {
+            showNotice("editorNotice", error.message, true);
+        }
+    }
+
+    // LOAD DASHBOARD STATS
+    async function loadStats() {
+        try {
+            const data = await api("/api/admin/stats");
+
+            $("total").textContent = data.total ?? 0;
+            $("pending").textContent = data.pending ?? 0;
+            $("progress").textContent = data.progress ?? 0;
+            $("completed").textContent = data.completed ?? 0;
+
+        } catch (error) {
+            console.error("Stats error:", error);
+        }
+    }
+
+    // LOAD ORDERS
+    async function loadOrders() {
+        const body = $("ordersBody");
+
+        body.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty">Loading orders...</td>
+            </tr>
+        `;
+
+        try {
+            const data = await api("/api/admin/orders");
+            const orders = Array.isArray(data) ? data : (data.orders || []);
+
+            if (!orders.length) {
+                body.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="empty">No orders found.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            body.innerHTML = "";
+
+            orders.forEach((order) => {
+                const row = document.createElement("tr");
+
+                const values = [
+                    order.id ?? "",
+                    order.name ?? order.customer_name ?? "",
+                    order.email ?? "",
+                    order.package ?? order.package_name ?? "",
+                    order.message ?? "",
+                    order.status ?? "Pending"
+                ];
+
+                values.forEach((value) => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+                const statusCell = row.children[5];
+                statusCell.textContent = "";
+
+                const select = document.createElement("select");
+
+                ["Pending", "In Progress", "Completed", "Cancelled"].forEach((status) => {
+                    const option = document.createElement("option");
+                    option.value = status;
+                    option.textContent = status;
+
+                    if (String(order.status || "Pending").toLowerCase() === status.toLowerCase()) {
+                        option.selected = true;
+                    }
+
+                    select.appendChild(option);
+                });
+
+                select.addEventListener("change", () => {
+                    updateOrder(order.id, select.value);
+                });
+
+                statusCell.appendChild(select);
+
+                const actionCell = document.createElement("td");
+                const actionBox = document.createElement("div");
+                actionBox.className = "order-actions";
+
+                const deleteButton = document.createElement("button");
+                deleteButton.className = "btn btn-danger";
+                deleteButton.textContent = "Delete";
+                deleteButton.addEventListener("click", () => deleteOrder(order.id));
+
+                actionBox.appendChild(deleteButton);
+                actionCell.appendChild(actionBox);
+                row.appendChild(actionCell);
+
+                body.appendChild(row);
+            });
+
+        } catch (error) {
+            body.innerHTML = `
+                <tr>
+                    <td colspan="7" class="empty">Could not load orders: ${escapeHTML(error.message)}</td>
+                </tr>
+            `;
+        }
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, (char) => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    // UPDATE ORDER STATUS
+    async function updateOrder(id, status) {
+        try {
+            await api(`/api/admin/orders/${id}`, {
+                method: "PATCH",
+                body: JSON.stringify({ status })
+            });
+
+            showNotice("orderNotice", "Order status updated.");
+            loadStats();
+
+        } catch (error) {
+            showNotice("orderNotice", error.message, true);
+            loadOrders();
+        }
+    }
+
+    // DELETE ORDER
+    async function deleteOrder(id) {
+        if (!confirm("Are you sure you want to delete this order?")) return;
+
+        try {
+            await api(`/api/admin/orders/${id}`, {
+                method: "DELETE"
+            });
+
+            showNotice("orderNotice", "Order deleted successfully.");
+            loadOrders();
+            loadStats();
+
+        } catch (error) {
+            showNotice("orderNotice", error.message, true);
+        }
+    }
+
+    // CHANGE PASSWORD
+    $("passwordForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const currentPassword = $("currentPassword").value;
+        const newPassword = $("newPassword").value;
+        const confirmPassword = $("confirmPassword").value;
+
+        if (newPassword.length < 12) {
+            showNotice("passwordNotice", "New password must be at least 12 characters.", true);
+            return;
+        }
+
+        if (newPassword !== confirmPassword) {
+            showNotice("passwordNotice", "New passwords do not match.", true);
+            return;
+        }
+
+        $("passwordButton").disabled = true;
+        showNotice("passwordNotice", "Updating password...");
+
+        try {
+            const result = await api("/api/admin/change-password", {
+                method: "POST",
+                body: JSON.stringify({
+                    current_password: currentPassword,
+                    new_password: newPassword
+                })
+            });
+
+            showNotice("passwordNotice", result.message || "Password updated successfully.");
+            $("passwordForm").reset();
+
+        } catch (error) {
+            showNotice("passwordNotice", error.message, true);
+
+        } finally {
+            $("passwordButton").disabled = false;
+        }
+    });
+
+    // LOGOUT
+    async function logout() {
+        if (!confirm("Are you sure you want to logout?")) return;
+
+        try {
+            await api("/api/admin/logout", {
+                method: "POST",
+                body: JSON.stringify({})
+            });
+
+        } catch (error) {
+            console.error(error);
+
+        } finally {
+            window.location.href = "/admin/login";
+        }
+    }
+
+    // INITIALIZE DASHBOARD
+    document.addEventListener("DOMContentLoaded", () => {
+        loadSettings();
+        loadStats();
+        loadOrders();
+    });
+</script>
+
+</body>
+</html>
