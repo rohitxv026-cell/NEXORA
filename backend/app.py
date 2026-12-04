@@ -699,6 +699,7 @@ def delete_order(order_id):
 # =====================================
 # RUN NEXORA
 # =====================================
+
 # Initialize database for both local and production server
 init_db()
 
